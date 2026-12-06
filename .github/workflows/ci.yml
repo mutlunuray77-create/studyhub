@@ -1,0 +1,36 @@
+name: StudyHub CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu klonla
+        uses: actions/checkout@v4
+
+      - name: Node.js kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Bağımlılıkları yükle
+        run: npm ci --legacy-peer-deps
+
+      - name: Unit & Integration testlerini (Coverage >= %70) çalıştır
+        run: npx vitest run --coverage
+
+      - name: Production build al
+        run: npm run build
+
+      - name: Playwright Chromium tarayıcısını kur
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright E2E testlerini çalıştır
+        run: npx playwright test

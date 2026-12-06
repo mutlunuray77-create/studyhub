@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudyHub — Mühendislik Ders & Kaynak Planlayıcı
 
-## Getting Started
+![CI Pipeline](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white) ![Coverage](https://img.shields.io/badge/Coverage-86.6%25-brightgreen) ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
 
-First, run the development server:
+10 haftalık Modern Frontend Mühendisliği gelişim programının final projesi olarak geliştirilen **StudyHub**; mühendislik derslerini kategorilere göre filtrelemeye, müfredat ilerlemesini takip etmeye, sınav/çalışma notlarını güncellemeye ve yeni ders planlamaya olanak tanıyan uçtan uca bir full-stack web uygulamasıdır.
 
+## Teknoloji Yığını
+- **Framework & Dil:** Next.js (App Router), React, TypeScript (strict mode)
+- **UI & Tasarım:** Tailwind CSS, Ant Design, Lucide Icons
+- **Backend API:** Next.js Route Handlers (/api/courses, /api/courses/[id])
+- **Test & CI/CD:** Vitest, React Testing Library, MSW, Playwright E2E, GitHub Actions
+
+## Test Kapsamı (Code Coverage)
+- **Statements:** %86.61 (Hedef: %70)
+- **Branches:** %70.68 (Hedef: %70)
+- **Functions:** %86.66 (Hedef: %70)
+- **Lines:** %88.28 (Hedef: %70)
+
+## Kurulum ve Çalıştırma
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx vitest run --coverage
+npx playwright test
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
